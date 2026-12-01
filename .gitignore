@@ -1,0 +1,12 @@
+# Логи скрипта
+browsers_log_*.csv
+
+# Системные файлы Windows
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
