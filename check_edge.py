@@ -36,33 +36,37 @@ def main():
         return
 
     print(f"Версия: {version}")
+    edge_row = ["Microsoft Edge", "file", version, version, "актуально", "прочитано из файла"]
 
-    # Читаем существующий CSV (если есть)
-    existing_rows = []
-    if os.path.exists(LOG_FILE):
-        try:
-            with open(LOG_FILE, "r", encoding="utf-8-sig") as f:
-                reader = csv.reader(f, delimiter=';')
-                for row in reader:
-                    # Пропускаем старую строку Edge — заменим её новой
-                    if row and row[0].strip() == "Microsoft Edge":
-                        continue
-                    existing_rows.append(row)
-        except Exception:
-            existing_rows = []
-
-    # Открываем файл на перезапись и пишем всё заново
-    with open(LOG_FILE, "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.writer(f, delimiter=';')
-        # Если файл был пустой или его не было — добавляем заголовок
-        if not existing_rows:
+    # Если файла нет — создаём с заголовком и строкой Edge
+    if not os.path.exists(LOG_FILE):
+        with open(LOG_FILE, "w", newline="", encoding="utf-8-sig") as f:
+            w = csv.writer(f, delimiter=';')
             w.writerow(["Браузер", "ID", "Было", "Стало", "Статус", "Комментарий"])
-        else:
-            w.writerows(existing_rows)
-        # Дописываем свежую строку Edge
-        w.writerow(["Microsoft Edge", "file", version, version, "актуально", "прочитано из файла"])
+            w.writerow(edge_row)
+        print(f"Создан новый лог: {LOG_FILE}")
+        return
 
-    print(f"Запись Edge обновлена в {LOG_FILE}")
+    # Читаем все строки
+    with open(LOG_FILE, "r", encoding="utf-8-sig") as f:
+        rows = list(csv.reader(f, delimiter=';'))
+
+    # Находим строку Edge и заменяем её на месте
+    replaced = False
+    for i, row in enumerate(rows):
+        if row and row[0].strip() == "Microsoft Edge":
+            rows[i] = edge_row
+            replaced = True
+            break
+
+    if not replaced:
+        rows.append(edge_row)
+
+    # Перезаписываем файл целиком
+    with open(LOG_FILE, "w", newline="", encoding="utf-8-sig") as f:
+        csv.writer(f, delimiter=';').writerows(rows)
+
+    print(f"Строка Edge {'обновлена' if replaced else 'добавлена'} в {LOG_FILE}")
 
 
 if __name__ == "__main__":
