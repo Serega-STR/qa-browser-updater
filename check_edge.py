@@ -27,8 +27,8 @@ def get_edge_version():
 
 
 def main():
-    print()  # пустая строка, чтобы отделить от предыдущего вывода
-    print(f"=== Microsoft Edge ===")
+    print()
+    print(f"=== Обновление сведений о Microsoft Edge ===")
     print(f"Дата: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
 
     version = get_edge_version()
@@ -39,7 +39,6 @@ def main():
     print(f"Версия: {version}")
     edge_row = ["Microsoft Edge", "file", version, version, "актуально", "прочитано из файла"]
 
-    # Если файла нет — создаём с заголовком и строкой Edge
     if not os.path.exists(LOG_FILE):
         with open(LOG_FILE, "w", newline="", encoding="utf-8-sig") as f:
             w = csv.writer(f, delimiter=';')
@@ -48,11 +47,9 @@ def main():
         print(f"Создан новый лог: {LOG_FILE}")
         return
 
-    # Читаем все строки
     with open(LOG_FILE, "r", encoding="utf-8-sig") as f:
         rows = list(csv.reader(f, delimiter=';'))
 
-    # Находим строку Edge и заменяем её на месте
     replaced = False
     for i, row in enumerate(rows):
         if row and row[0].strip() == "Microsoft Edge":
@@ -63,7 +60,6 @@ def main():
     if not replaced:
         rows.append(edge_row)
 
-    # Перезаписываем файл целиком
     with open(LOG_FILE, "w", newline="", encoding="utf-8-sig") as f:
         csv.writer(f, delimiter=';').writerows(rows)
 

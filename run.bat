@@ -1,4 +1,5 @@
 @echo off
+chcp 65001 >nul
 echo ============================================
 echo  ПЕРЕД ЗАПУСКОМ:
 echo  Обновите Edge вручную, если нужно.
@@ -7,6 +8,7 @@ echo  Дождитесь обновления, перезапустите бра
 echo  Подробности - в README.md (раздел "Ограничения").
 echo ============================================
 echo.
+pause
 python "%~dp0update_browsers.py"
 python "%~dp0check_edge.py"
 pause
