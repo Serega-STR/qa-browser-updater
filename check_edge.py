@@ -27,6 +27,7 @@ def get_edge_version():
 
 
 def main():
+    print()  # пустая строка, чтобы отделить от предыдущего вывода
     print(f"=== Microsoft Edge ===")
     print(f"Дата: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
 

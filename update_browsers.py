@@ -81,7 +81,7 @@ def main():
         w.writerow(["Браузер", "ID", "Было", "Стало", "Статус", "Комментарий"])
         w.writerows(rows)
 
-    print(f"\n=== Готово. Лог: {LOG_FILE} ===")
+    print(f"\n=== Готово. Лог сохранён: {LOG_FILE} ===")
 
 
 if __name__ == "__main__":
