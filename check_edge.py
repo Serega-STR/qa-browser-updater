@@ -29,6 +29,7 @@ def get_edge_version():
 def main():
     print()
     print(f"=== Обновление сведений о Microsoft Edge ===")
+    print()
     print(f"Дата: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
 
     version = get_edge_version()
@@ -60,10 +61,16 @@ def main():
     if not replaced:
         rows.append(edge_row)
 
-    with open(LOG_FILE, "w", newline="", encoding="utf-8-sig") as f:
-        csv.writer(f, delimiter=';').writerows(rows)
-
-    print(f"Строка Edge {'обновлена' if replaced else 'добавлена'} в {LOG_FILE}")
+    try:
+        with open(LOG_FILE, "w", newline="", encoding="utf-8-sig") as f:
+            csv.writer(f, delimiter=';').writerows(rows)
+        print(f"Строка Edge {'обновлена' if replaced else 'добавлена'} в {LOG_FILE}")
+        print()
+    except PermissionError:
+        print()
+        print(f"[ОШИБКА] Не удалось записать лог: файл {LOG_FILE} открыт в другой программе.")
+        print("Закройте файл и запустите скрипт снова.")
+        print()
 
 
 if __name__ == "__main__":

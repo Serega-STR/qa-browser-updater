@@ -48,7 +48,9 @@ def upgrade(pkg_id):
 
 
 def main():
+    print()
     print(f"=== Обновление браузеров ===")
+    print()
     print(f"Дата: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
 
     rows = []
@@ -76,12 +78,15 @@ def main():
             print(f"  [ОК] Актуально: {new_ver}")
             rows.append([name, pkg_id, old_ver, new_ver, "актуально", msg])
 
-    with open(LOG_FILE, "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.writer(f, delimiter=';')
-        w.writerow(["Браузер", "ID", "Было", "Стало", "Статус", "Комментарий"])
-        w.writerows(rows)
-
-    print(f"\n=== Готово. Лог сохранён: {LOG_FILE} ===")
+    try:
+        with open(LOG_FILE, "w", newline="", encoding="utf-8-sig") as f:
+            w = csv.writer(f, delimiter=';')
+            w.writerow(["Браузер", "ID", "Было", "Стало", "Статус", "Комментарий"])
+            w.writerows(rows)
+        print(f"\n=== Готово. Лог сохранён: {LOG_FILE} ===")
+    except PermissionError:
+        print(f"\n[ОШИБКА] Не удалось записать лог: файл {LOG_FILE} открыт в другой программе.")
+        print("Закройте файл с логом и запустите скрипт снова.")
 
 
 if __name__ == "__main__":
