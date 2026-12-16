@@ -38,13 +38,23 @@ def upgrade(pkg_id):
             capture_output=True, text=True, timeout=300, encoding="utf-8",
         )
         out = (result.stdout or "") + (result.stderr or "")
+
         if result.returncode == 0:
             return True, "OK"
-        if "No applicable update found" in out or "No available upgrade found" in out:
-            return True, "уже последняя версия"
-        return False, out.strip()[:200]
+
+        if "No available upgrade found" in out:
+            return True, "обновление не требуется"
+
+        return False, (
+            out.strip()[:500]
+            + "\n  Рекомендация: попробуйте обновить браузер вручную."
+        )
+
     except Exception as e:
-        return False, str(e)[:200]
+        return False, (
+            str(e)[:500]
+            + "\n  Рекомендация: попробуйте обновить браузер вручную."
+        )
 
 
 def main():
